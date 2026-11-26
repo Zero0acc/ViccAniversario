@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nuestro tiempo juntos</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--text:#fff;--glass:rgba(20,10,25,.38);--line:rgba(255,255,255,.28);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#1a0f1f;color:var(--text);font-family:Inter,system-ui,sans-serif;overflow:hidden}
+.bg{position:fixed;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 2.2s ease;transform:scale(1.02)}
+.bg.on{opacity:1;animation:zoom 14s ease-out forwards}
+@keyframes zoom{to{transform:scale(1.12)}}
+.shade{position:fixed;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.15),rgba(0,0,0,.6))}
+main{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.eyebrow{letter-spacing:.35em;text-transform:uppercase;font-size:.75rem;font-weight:300;opacity:.85}
+h1{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(2.2rem,7vw,4.6rem);margin:.3em 0 .2em;text-shadow:0 2px 24px rgba(0,0,0,.5);outline:none}
+.since{font-size:.95rem;opacity:.85;margin-bottom:2rem}
+.grid{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.box{min-width:92px;padding:16px 14px;border-radius:20px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.box b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:clamp(2rem,6vw,3.2rem);font-weight:500;line-height:1}
+.box span{display:block;margin-top:8px;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+.total{margin-top:1.8rem;font-size:1rem;opacity:.9}
+.heart{display:inline-block;color:#ff7a9c;animation:beat 1.4s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}20%{transform:scale(1.25)}40%{transform:scale(1)}}
+#gear{position:fixed;z-index:5;right:16px;top:calc(16px + env(safe-area-inset-top,0px));width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:#fff;font-size:20px;cursor:pointer;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#panel{position:fixed;z-index:4;right:16px;top:calc(72px + env(safe-area-inset-top,0px));width:min(340px,calc(100% - 32px));max-height:calc(100% - 100px);overflow:auto;padding:16px;border-radius:20px;background:rgba(20,10,25,.72);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:none;text-align:left}
+#panel.open{display:block}
+#panel h2{margin:0 0 10px;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+button.pill,select{font:inherit;color:#fff;background:rgba(255,255,255,.14);border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer}
+select option{color:#000}
+.row{display:flex;gap:8px;align-items:center;margin:10px 0;flex-wrap:wrap;font-size:.85rem}
+#thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.th{position:relative;aspect-ratio:1;border-radius:12px;background-size:cover;background-position:center;border:2px solid transparent;cursor:pointer}
+.th.cur{border-color:#ff7a9c}
+.th i{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.65);font-style:normal;font-size:13px;display:grid;place-items:center}
+.hint{font-size:.75rem;opacity:.7;margin-top:8px;line-height:1.4}
+#lock{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(135deg,#2b1337,#7a2f5c 55%,#ff7a9c);transition:opacity .9s ease}
+#lock.out{opacity:0;pointer-events:none}
+#lock .heart{font-size:3rem;margin-bottom:10px}
+#lock h2{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(1.8rem,6vw,2.8rem);margin:0 0 .3em}
+#lock p{margin:0 0 1.4rem;opacity:.85;font-size:.95rem}
+#pw{font:inherit;font-size:1.3rem;letter-spacing:.25em;text-align:center;width:min(280px,100%);padding:14px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.14);color:#fff;outline:none;margin-bottom:12px}
+#pw::placeholder{letter-spacing:.1em;font-size:.9rem;color:rgba(255,255,255,.6)}
+#err{min-height:1.4em;font-size:.85rem;margin-top:10px}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+#lock{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px;background:rgba(20,8,26,.82);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px)}
+#lock.on{display:flex}
+#lock h2{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(1.8rem,6vw,3rem);margin:.4em 0 .2em}
+#lock p{margin:0 0 1.4rem;opacity:.8;font-size:.95rem}
+#lock .lk{font-size:2.4rem}
+#pw{font:inherit;font-size:1.4rem;letter-spacing:.3em;text-align:center;width:min(280px,80vw);padding:14px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.12);color:#fff;outline:none}
+#pw:focus{border-color:#ff7a9c}
+#lockbtn{margin-top:14px}
+#err{height:1.2em;margin-top:12px;font-size:.85rem;color:#ff9db5}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+</style>
+</head>
+<body>
+<div class="bg" id="a"></div><div class="bg" id="b"></div><div class="shade"></div>
+<button id="gear" aria-label="Ajustes">⚙</button>
+<div id="lock"><div class="heart">♥</div><h2>Solo para ti</h2><p>Escribe el día en que todo empezó</p><input id="pw" type="password" inputmode="numeric" autocomplete="off" placeholder="DDMMAAAA"><button class="pill" id="go">Entrar</button><div id="err"></div></div>
+<div id="panel">
+  <h2>Fondos</h2>
+  <div class="row"><button class="pill" id="add">＋ Añadir fotos</button>
+  <select id="speed"><option value="6000">Cada 6 s</option><option value="10000" selected>Cada 10 s</option><option value="20000">Cada 20 s</option><option value="60000">Cada 1 min</option></select></div>
+  <input type="file" id="file" accept="image/*" multiple hidden>
+  <div id="thumbs"></div>
+  <p class="hint">Toca una foto para verla. Se guardan en este navegador. Puedes editar el título tocándolo.</p>
+</div>
+<main>
+  <div class="eyebrow">Nuestro aniversario</div>
+  <h1 id="title" contenteditable="true" spellcheck="false">Juntos desde el 22 de noviembre</h1>
+  <div class="since">22 · 11 · 2026 · 20:17</div>
+  <div class="grid" id="grid"></div>
+  <div class="total" id="total"></div>
+</main>
+<div id="lock">
+  <div class="lk">🔒</div>
+  <h2>Son las 20:17</h2>
+  <p>Escribe la fecha de nuestro aniversario para entrar</p>
+  <input id="pw" type="password" inputmode="numeric" autocomplete="off" placeholder="••••••••">
+  <button class="pill" id="lockbtn">Entrar</button>
+  <div id="err"></div>
+</div>
+<script>
+/* === TUS FOTOS DE FONDO ===
+   Pon aquí los nombres de tus imágenes (en la carpeta "fotos", junto a este archivo).
+   Añade o quita líneas cuando quieras. Se muestran en este orden. */
+var FOTOS=[
+  "fotos/foto1.jpg",
+  "fotos/foto2.jpg",
+  "fotos/foto3.jpg"
+];
+var START=new Date(2026,10,22,20,17,0);
+var GRADS=["linear-gradient(135deg,#ff9a9e,#fad0c4 50%,#a18cd1)","linear-gradient(135deg,#667eea,#764ba2 60%,#f093fb)","linear-gradient(135deg,#f6d365,#fda085 55%,#ff5e8a)","linear-gradient(135deg,#0f2027,#2c5364 55%,#c06c84)"];
+var photos=FOTOS.map(function(f){return {data:f}}),idx=0,front=0,timer=null,layers=[document.getElementById("a"),document.getElementById("b")];
+var grid=document.getElementById("grid");
+function pad(n){return String(n).padStart(2,"0")}
+function tick(){
+  var n=new Date(),sc=n.getSeconds()-START.getSeconds(),mi=n.getMinutes()-START.getMinutes(),h=n.getHours()-START.getHours(),d=n.getDate()-START.getDate(),m=n.getMonth()-START.getMonth(),y=n.getFullYear()-START.getFullYear();
+  if(sc<0){sc+=60;mi--}
+  if(mi<0){mi+=60;h--}
+  if(h<0){h+=24;d--}
+  if(d<0){m--;d+=new Date(n.getFullYear(),n.getMonth(),0).getDate()}
+  if(m<0){y--;m+=12}
+  var items=[[y,"años"],[m,"meses"],[d,"días"],[pad(h),"horas"],[pad(mi),"minutos"],[pad(sc),"segundos"]];
+  if(n<START){items=[[0,"años"],[0,"meses"],[0,"días"],["00","horas"],["00","minutos"],["00","segundos"]]}
+  if(!grid.children.length){items.forEach(function(){var b=document.createElement("div");b.className="box";b.innerHTML="<b></b><span></span>";grid.appendChild(b)})}
+  items.forEach(function(it,i){var b=grid.children[i];b.firstChild.textContent=it[0];b.lastChild.textContent=it[1]});
+  var days=Math.max(0,Math.floor((n-START)/864e5));
+  document.getElementById("total").innerHTML='<span class="heart">♥</span> '+days+' días juntos · '+Math.floor(Math.max(0,n-START)/36e5).toLocaleString("es-ES")+' horas de amor';
+}
+setInterval(tick,1000);tick();
+
+/* bloqueo diario a partir de las 20:17 */
+var LOCK_H=20,LOCK_M=17,unlockedDay=null;
+try{unlockedDay=localStorage.getItem("aniv-unlock")}catch(e){}
+function todayKey(){var n=new Date();return n.getFullYear()+"-"+n.getMonth()+"-"+n.getDate()}
+function checkLock(){
+  var n=new Date(),lock=document.getElementById("lock");
+  var after=n.getHours()*60+n.getMinutes()>=LOCK_H*60+LOCK_M;
+  if(after&&unlockedDay!==todayKey()){
+    if(!lock.classList.contains("on")){
+      lock.classList.add("on");document.getElementById("panel").classList.remove("open");
+      setTimeout(function(){document.getElementById("pw").focus()},50);
+    }
+  }else{lock.classList.remove("on")}
+}
+function tryUnlock(){
+  var pw=document.getElementById("pw"),v=pw.value.replace(/\D/g,"");
+  if(v==="22112026"||v==="221126"){
+    unlockedDay=todayKey();try{localStorage.setItem("aniv-unlock",unlockedDay)}catch(e){}
+    pw.value="";document.getElementById("err").textContent="";checkLock();
+  }else{
+    document.getElementById("err").textContent="Esa no es la fecha, amor 💔";
+    pw.classList.remove("shake");void pw.offsetWidth;pw.classList.add("shake");pw.value="";
+  }
+}
+document.getElementById("lockbtn").onclick=tryUnlock;
+document.getElementById("pw").onkeydown=function(e){if(e.key==="Enter")tryUnlock()};
+setInterval(checkLock,1000);checkLock();
+
+function bgFor(i){return photos.length?"url("+photos[i%photos.length].data+")":GRADS[i%GRADS.length]}
+function show(i){
+  idx=i;var next=layers[1-front],cur=layers[front];
+  next.style.backgroundImage=bgFor(i);
+  next.classList.remove("on");void next.offsetWidth;next.classList.add("on");
+  cur.classList.remove("on");front=1-front;mark();
+}
+function schedule(){
+  clearInterval(timer);
+  var ms=+document.getElementById("speed").value;
+  timer=setInterval(function(){var len=photos.length||GRADS.length;show((idx+1)%len)},ms);
+}
+function mark(){Array.prototype.forEach.call(document.querySelectorAll(".th"),function(t,i){t.classList.toggle("cur",i===idx)})}
+function renderThumbs(){
+  var box=document.getElementById("thumbs");box.innerHTML="";
+  photos.forEach(function(p,i){
+    var t=document.createElement("div");t.className="th";t.style.backgroundImage="url("+p.data+")";
+    var x=document.createElement("i");x.textContent="×";
+    x.onclick=function(e){e.stopPropagation();removePhoto(i)};
+    t.onclick=function(){show(i);schedule()};
+    t.appendChild(x);box.appendChild(t);
+  });mark();
+}
+
+/* almacenamiento en IndexedDB */
+var db=null;
+function openDB(cb){
+  try{var r=indexedDB.open("aniversario",1);
+    r.onupgradeneeded=function(){r.result.createObjectStore("p",{keyPath:"id",autoIncrement:true})};
+    r.onsuccess=function(){db=r.result;cb()};r.onerror=function(){cb()};
+  }catch(e){cb()}
+}
+function loadAll(cb){
+  if(!db){cb();return}
+  try{var q=db.transaction("p").objectStore("p").getAll();
+    q.onsuccess=function(){photos=photos.concat(q.result||[]);cb()};q.onerror=function(){cb()};
+  }catch(e){cb()}
+}
+function save(p,cb){
+  if(!db){cb(p);return}
+  try{var q=db.transaction("p","readwrite").objectStore("p").add({data:p.data});
+    q.onsuccess=function(){p.id=q.result;cb(p)};q.onerror=function(){cb(p)};
+  }catch(e){cb(p)}
+}
+function removePhoto(i){
+  var p=photos[i];
+  try{if(db&&p.id!=null)db.transaction("p","readwrite").objectStore("p").delete(p.id)}catch(e){}
+  photos.splice(i,1);renderThumbs();show(0);
+}
+function shrink(file,cb){
+  var fr=new FileReader();
+  fr.onload=function(){
+    var im=new Image();
+    im.onload=function(){
+      var s=Math.min(1,1920/Math.max(im.width,im.height)),c=document.createElement("canvas");
+      c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
+      c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+      cb(c.toDataURL("image/jpeg",.82));
+    };im.src=fr.result;
+  };fr.readAsDataURL(file);
+}
+document.getElementById("add").onclick=function(){document.getElementById("file").click()};
+document.getElementById("file").onchange=function(e){
+  var files=Array.prototype.slice.call(e.target.files);
+  files.forEach(function(f){shrink(f,function(data){save({data:data},function(p){photos.push(p);renderThumbs();if(photos.length===1)show(0)})})});
+  e.target.value="";
+};
+document.getElementById("gear").onclick=function(){document.getElementById("panel").classList.toggle("open")};
+document.getElementById("speed").onchange=schedule;
+
+/* contraseña */
+var L=document.getElementById("lock"),pw=document.getElementById("pw"),err=document.getElementById("err");
+function unlock(){L.style.display="none"}
+try{if(sessionStorage.getItem("aniv-ok")==="1")unlock()}catch(e){}
+function check(){
+  var v=pw.value.replace(/\D/g,"");
+  if(v==="22112026"||v==="221126"){try{sessionStorage.setItem("aniv-ok","1")}catch(e){}L.classList.add("out");setTimeout(unlock,900)}
+  else{err.textContent="Contraseña incorrecta 💔";pw.value="";L.classList.remove("shake");void L.offsetWidth;L.classList.add("shake")}
+}
+document.getElementById("go").onclick=check;
+pw.onkeydown=function(e){if(e.key==="Enter")check()};
+
+/* título editable */
+var T=document.getElementById("title");
+try{var st=localStorage.getItem("aniv-title");if(st)T.textContent=st}catch(e){}
+T.oninput=function(){try{localStorage.setItem("aniv-title",T.textContent)}catch(e){}};
+
+openDB(function(){loadAll(function(){renderThumbs();show(0);schedule()})});
+</script>
+</body>
+</html>

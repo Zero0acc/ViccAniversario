@@ -1,0 +1,3 @@
+Pon aqui tus fotos (foto1.jpg, foto2.jpg, foto3.jpg...).
+Los nombres deben coincidir con la lista FOTOS de index.html.
+Mejor que cada foto pese menos de 1-2 MB.
